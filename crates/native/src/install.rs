@@ -395,8 +395,8 @@ fn install_at_with_profile(
                         paths: job.paths,
                         directory: destination.as_deref(),
                         replace: job.replace,
-                        crate::paths::portable_root().is_some(),
                     },
+                    crate::paths::portable_root().is_some(),
                     &|files, entries| profile.validate_layout(files, entries),
                     &mut accept,
                 ),
@@ -408,6 +408,7 @@ fn install_at_with_profile(
                     job.paths,
                     destination.as_deref(),
                     job.replace,
+                    crate::paths::portable_root().is_some(),
                     &mut accept,
                 ),
             }

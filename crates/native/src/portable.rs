@@ -224,31 +224,71 @@ type CheckLayout<'a> = dyn Fn(&[PathBuf], &[PathBuf]) -> Result<(), String> + 'a
 /// Extra flavor policy is checked on the actually extracted archive, before old files move.
 pub(crate) fn install_checked(
     package: Package<'_>,
+    create_portable_marker: bool,
     check_layout: &CheckLayout<'_>,
     commit: &mut dyn FnMut(&Record) -> Result<(), String>,
 ) -> Result<Record, String> {
-    install_with_authentication(package, check_layout, None, commit)
+    install_with_authentication(
+        package,
+        create_portable_marker,
+        check_layout,
+        None,
+        commit,
+    )
 }
 
 /// The signed Nightly entry point always authenticates its permitted staged executable.
 /// Stable's transaction entry point and policy are unchanged.
 pub(crate) fn install_signed(
     package: Package<'_>,
+    create_portable_marker: bool,
     check_layout: &CheckLayout<'_>,
     commit: &mut dyn FnMut(&Record) -> Result<(), String>,
 ) -> Result<Record, String> {
-    install_with_authentication(package, check_layout, Some(&crate::nightly_signing::authenticate_windows), commit)
+    install_with_authentication(
+        package,
+        create_portable_marker,
+        check_layout,
+        Some(&crate::nightly_signing::authenticate_windows),
+        commit,
+    )
+}
+
+/// The signed Nightly entry point always authenticates its permitted staged executable.
+/// Stable's transaction entry point and policy are unchanged.
+pub(crate) fn install_signed(
+    package: Package<'_>,
+    create_portable_marker: bool,
+    check_layout: &CheckLayout<'_>,
+    commit: &mut dyn FnMut(&Record) -> Result<(), String>,
+) -> Result<Record, String> {
+    install_with_authentication(
+        package,
+        create_portable_marker,
+        check_layout,
+        Some(&crate::nightly_signing::authenticate_windows),
+        commit,
+    )
 }
 
 type Authenticate = dyn Fn(&Path, &[PathBuf]) -> Result<std::fs::File, String>;
 
 fn install_with_authentication(
     package: Package<'_>,
+    create_portable_marker: bool,
     check_layout: &CheckLayout<'_>,
     authenticate: Option<&Authenticate>,
     commit: &mut dyn FnMut(&Record) -> Result<(), String>,
 ) -> Result<Record, String> {
-    let Package { app, file, version, previous, paths, directory, replace } = package;
+    let Package {
+        app,
+        file,
+        version,
+        previous,
+        paths,
+        directory,
+        replace,
+    } = package;
     let (destination, mut old_files) = match previous {
         Some(record) => {
             let (root, files) = recorded_files(app, record)?;
