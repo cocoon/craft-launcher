@@ -297,11 +297,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-launcher"
-<<<<<<< HEAD
-version = "0.99.3"
-=======
 version = "0.20.4"
->>>>>>> origin/main
 dependencies = [
  "artcraft-launcher-core",
  "artcraft-launcher-native",
@@ -326,11 +322,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-launcher-core"
-<<<<<<< HEAD
-version = "0.99.3"
-=======
 version = "0.20.4"
->>>>>>> origin/main
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
@@ -344,22 +336,14 @@ dependencies = [
 
 [[package]]
 name = "artcraft-launcher-mcp"
-<<<<<<< HEAD
-version = "0.99.3"
-=======
 version = "0.20.4"
->>>>>>> origin/main
 dependencies = [
  "craft-ai-mcp",
 ]
 
 [[package]]
 name = "artcraft-launcher-native"
-<<<<<<< HEAD
-version = "0.99.3"
-=======
 version = "0.20.4"
->>>>>>> origin/main
 dependencies = [
  "artcraft-launcher-core",
  "craft-ai-agents",
@@ -387,11 +371,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-launcher-ui-egui"
-<<<<<<< HEAD
-version = "0.99.3"
-=======
 version = "0.20.4"
->>>>>>> origin/main
 dependencies = [
  "artcraft-launcher-core",
  "craft-font-manager",
@@ -418,11 +398,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-launcher-web"
-<<<<<<< HEAD
-version = "0.99.3"
-=======
 version = "0.20.4"
->>>>>>> origin/main
 dependencies = [
  "artcraft-launcher-core",
  "artcraft-launcher-ui-egui",
@@ -7919,11 +7895,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-<<<<<<< HEAD
-version = "0.99.3"
-=======
 version = "0.20.4"
->>>>>>> origin/main
 dependencies = [
  "jiff",
  "semver",
