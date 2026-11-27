@@ -206,7 +206,12 @@ pub fn install(
     create_portable_marker: bool,
     commit: &mut dyn FnMut(&Record) -> Result<(), String>,
 ) -> Result<Record, String> {
-    install_checked(Package { app, file, version, previous, paths, directory, replace }, &|_, _| Ok(()), commit)
+    install_checked(
+    Package { app, file, version, previous, paths, directory, replace },
+    create_portable_marker,
+    &|_, _| Ok(()),
+    commit,
+)
 }
 
 pub(crate) struct Package<'a> {
@@ -233,23 +238,6 @@ pub(crate) fn install_checked(
         create_portable_marker,
         check_layout,
         None,
-        commit,
-    )
-}
-
-/// The signed Nightly entry point always authenticates its permitted staged executable.
-/// Stable's transaction entry point and policy are unchanged.
-pub(crate) fn install_signed(
-    package: Package<'_>,
-    create_portable_marker: bool,
-    check_layout: &CheckLayout<'_>,
-    commit: &mut dyn FnMut(&Record) -> Result<(), String>,
-) -> Result<Record, String> {
-    install_with_authentication(
-        package,
-        create_portable_marker,
-        check_layout,
-        Some(&crate::nightly_signing::authenticate_windows),
         commit,
     )
 }
